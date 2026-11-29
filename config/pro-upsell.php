@@ -24,7 +24,7 @@ return [
     'features'   => [
         [
             'en' => ['title' => 'Per-step sequence control', 'desc' => 'A separate delay and its own copy for each step of the sequence the free plugin sends, plus a coupon on the steps you pick.'],
-            'pl' => ['title' => 'Sterowanie etapami sekwencji', 'desc' => 'Osobne opóźnienie i własna treść na każdym etapie sekwencji, którą wysyła darmowy Recover, plus kupon na wybranych etapach.'],
+            'pl' => ['title' => 'Sterowanie etapami sekwencji', 'desc' => 'Osobne opóźnienie i własna treść na każdym etapie sekwencji, którą wysyła darmowy Recover, oraz kupon na wybranych etapach.'],
         ],
         [
             'en' => ['title' => 'Discount codes', 'desc' => 'A unique, expiring coupon in the recovery email to give hesitant shoppers a reason to finish.'],
