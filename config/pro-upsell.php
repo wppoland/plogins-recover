@@ -17,10 +17,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'Recovery coupons, per-step control of the sequence and conversion analytics. Feature-complete at version 0.3.0.',
-        'pl' => 'Kupon odzyskiwania, sterowanie etapami sekwencji i analityka konwersji. Feature-complete w wersji 0.3.0.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Per-step sequence control', 'desc' => 'A separate delay and its own copy for each step of the sequence the free plugin sends, plus a coupon on the steps you pick.'],
