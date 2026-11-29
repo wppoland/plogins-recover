@@ -4,7 +4,7 @@ Tags: abandoned cart, cart abandonment, abandoned carts, cart recovery, abandone
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Recover does not connect to any external services. Recovery emails are sent thro
 Plogins Recover is fully translatable and ships the `plogins-recover.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.4.4 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
 
 = 1.4.3 =
 * PRO notice on the settings screen: plainer wording and plain quotes in the feature cards.
