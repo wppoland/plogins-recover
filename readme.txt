@@ -130,6 +130,12 @@ Recover does not connect to any external services. Recovery emails are sent thro
 
 Plogins Recover is fully translatable and ships the `plogins-recover.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Recover stores abandoned carts with the shopper's email address and consent flag in your WordPress database (deleted after 90 days by default) and emails the shopper a recovery message through your site's own mail setup; it sets no cookies of its own, sends nothing off-site and hooks into the WordPress personal data export and erasure tools.
+
+Full details: [plogins.com/plogins-recover/privacy/](https://plogins.com/plogins-recover/privacy/)
+
 == Changelog ==
 
 = 1.4.4 =

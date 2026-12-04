@@ -27,6 +27,7 @@ final class RecoverPrivacyService implements HasHooks
     {
         add_filter('wp_privacy_personal_data_exporters', [$this, 'registerExporters']);
         add_filter('wp_privacy_personal_data_erasers', [$this, 'registerErasers']);
+        add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
     }
 
     /**
@@ -133,5 +134,24 @@ final class RecoverPrivacyService implements HasHooks
                 ['name' => __('Created At', 'plogins-recover'), 'value' => $cart->createdAt->format('Y-m-d H:i')],
             ],
         ];
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Recover - Abandoned Cart for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'plogins-recover'),
+                '<a href="https://plogins.com/plogins-recover/privacy/">plogins.com/plogins-recover/privacy/</a>',
+            ))),
+        );
     }
 }

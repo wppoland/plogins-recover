@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Recover - Abandoned Cart Recovery for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-recover\n"
-"POT-Creation-Date: 2026-11-25T14:32:02+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:49:30+00:00\n"
 "PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -516,6 +516,12 @@ msgid ""
 msgstr ""
 "Ta wiadomość została wysłana przez %s, ponieważ koszyk został porzucony. "
 "Jeśli to nie Ty, możesz bezpiecznie zignorować tę wiadomość."
+
+#. translators: %s: link to the privacy notice
+#: src/Service/RecoverPrivacyService.php:152
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid "Wkrótce"
 #~ msgstr "Wkrótce"
