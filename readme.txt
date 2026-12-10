@@ -4,7 +4,7 @@ Tags: abandoned cart, cart abandonment, cart recovery, woocommerce abandoned car
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,9 @@ Recover stores abandoned carts with the shopper's email address and consent flag
 Full details: [plogins.com/plogins-recover/privacy/](https://plogins.com/plogins-recover/privacy/)
 
 == Changelog ==
+
+= 1.4.5 =
+* Privacy notice: readme privacy section and a pointer in the WordPress privacy policy guide.
 
 = 1.4.4 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
