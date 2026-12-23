@@ -17,9 +17,10 @@ use Recover\Settings;
  */
 final class CartTracker implements HasHooks
 {
-    private const SESSION_TOKEN_KEY = 'recover_token';
-    private const AJAX_ACTION       = 'recover_capture_email';
-    private const NONCE_ACTION      = 'recover_capture';
+    private const SESSION_TOKEN_KEY      = 'recover_token';
+    private const AJAX_ACTION            = 'recover_capture_email';
+    private const NONCE_ACTION           = 'recover_capture';
+    private const CAPTURE_LIMIT_PER_HOUR = 10;
 
     public function __construct(
         private readonly CartRepository $repository,
@@ -160,6 +161,15 @@ final class CartTracker implements HasHooks
         if (! function_exists('WC') || ! WC() instanceof \WooCommerce || WC()->cart === null || WC()->cart->is_empty()) {
             wp_send_json_success(['stored' => false]);
         }
+
+        // Cap stored addresses per IP so the endpoint cannot feed recovery mail to arbitrary inboxes.
+        $ip       = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
+        $limitKey = 'recover_cap_' . md5($ip);
+        $count    = (int) get_transient($limitKey);
+        if ($count >= self::CAPTURE_LIMIT_PER_HOUR) {
+            wp_send_json_success(['stored' => false]);
+        }
+        set_transient($limitKey, $count + 1, HOUR_IN_SECONDS);
 
         $userId   = get_current_user_id() ?: null;
         $wc       = WC();
