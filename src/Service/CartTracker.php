@@ -163,13 +163,26 @@ final class CartTracker implements HasHooks
         }
 
         // Cap stored addresses per IP so the endpoint cannot feed recovery mail to arbitrary inboxes.
-        $ip       = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
+        $ip     = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
+        $packed = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? inet_pton($ip) : false;
+        if ($packed !== false) {
+            $ip = bin2hex(substr($packed, 0, 8)); // One IPv6 /64 is one visitor, so rotating addresses inside it does not reset the cap.
+        }
         $limitKey = 'recover_cap_' . md5($ip);
         $count    = (int) get_transient($limitKey);
         if ($count >= self::CAPTURE_LIMIT_PER_HOUR) {
             wp_send_json_success(['stored' => false]);
         }
         set_transient($limitKey, $count + 1, HOUR_IN_SECONDS);
+
+        // One cart session per recipient a day: new sessions or IPs cannot multiply mail to the same inbox.
+        $session      = (string) $this->sessionKey();
+        $recipientKey = 'recover_rcpt_' . md5(strtolower($email));
+        $owner        = get_transient($recipientKey);
+        if (is_string($owner) && $owner !== $session) {
+            wp_send_json_success(['stored' => false]);
+        }
+        set_transient($recipientKey, $session, DAY_IN_SECONDS);
 
         $userId   = get_current_user_id() ?: null;
         $wc       = WC();

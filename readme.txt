@@ -4,7 +4,7 @@ Tags: abandoned cart, cart abandonment, cart recovery, woocommerce abandoned car
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,9 @@ Recover stores abandoned carts with the shopper's email address and consent flag
 Full details: [plogins.com/plogins-recover/privacy/](https://plogins.com/plogins-recover/privacy/)
 
 == Changelog ==
+
+= 1.4.6 =
+* Security (low): the checkout capture limit could be sidestepped by rotating IPv6 addresses or by opening new sessions, so one inbox could still receive repeated recovery emails. The limit now covers a whole IPv6 network block and each email address is tied to one cart session a day.
 
 = 1.4.5 =
 * Security (low): anyone could attach unlimited email addresses to abandoned carts through the checkout capture request, so the shop could be made to send recovery emails to people who never visited it. Captures are now limited per visitor address.
@@ -278,6 +281,9 @@ Full details: [plogins.com/plogins-recover/privacy/](https://plogins.com/plogins
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.6 =
+Security release. Only sites with guest capture on were exposed; nothing beyond updating is needed.
 
 = 1.4.5 =
 Security release. Default installs with guest capture on were exposed to unsolicited recovery emails being triggered; nothing beyond updating is needed.
