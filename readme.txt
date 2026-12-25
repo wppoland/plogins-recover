@@ -47,6 +47,8 @@ On the implementation side, all output is escaped and all input sanitised, every
 * Stored carts deleted a set number of days after their last change (90 by default on a new install, off on a shop updated without a period set; 0 keeps them)
 * Compatible with WooCommerce HPOS (Custom Order Tables) and Cart/Checkout Blocks
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Recover Pro ==
 
 Recover Pro is a separate paid plugin that extends Recover.
